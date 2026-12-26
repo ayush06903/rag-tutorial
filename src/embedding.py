@@ -1,3 +1,4 @@
+#here we are converting the loaded data into embedding
 from typing import List, Any
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from sentence_transformers import SentenceTransformer
@@ -11,6 +12,7 @@ class EmbeddingPipeline:
         self.model = SentenceTransformer(model_name)
         print(f"[INFO] Loaded embedding model: {model_name}")
 
+        #ye function is converting document into chunks
     def chunk_documents(self, documents: List[Any]) -> List[Any]:
         splitter = RecursiveCharacterTextSplitter(
             chunk_size=self.chunk_size,
@@ -22,6 +24,7 @@ class EmbeddingPipeline:
         print(f"[INFO] Split {len(documents)} documents into {len(chunks)} chunks.")
         return chunks
 
+        #this function is converting chunks created by chunk_documents into embeddings
     def embed_chunks(self, chunks: List[Any]) -> np.ndarray:
         texts = [chunk.page_content for chunk in chunks]
         print(f"[INFO] Generating embeddings for {len(texts)} chunks...")

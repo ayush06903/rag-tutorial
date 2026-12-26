@@ -1,3 +1,4 @@
+#kisi ek file es data to load krti hi ye file and then return thos records in the form of laangchain data structure
 from pathlib import Path
 from typing import List, Any
 from langchain_community.document_loaders import PyPDFLoader, TextLoader, CSVLoader

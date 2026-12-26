@@ -1,7 +1,7 @@
 langchain
 langchain-core
 langchain-community
-pypdf
+pypdf            
 pymupdf
 sentence-transformers
 faiss-cpu
